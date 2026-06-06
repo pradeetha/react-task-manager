@@ -1,16 +1,21 @@
 import type { Task } from "../types/Task";
+import { memo } from "react";
 
 type TaskItemProps = {
   task: Task;
   onDelete: (id: string) => void;
   onToggle: (id: string) => void;
+  onEdit: (task: Task) => void;
 };
+
 
 function TaskItem({
   task,
   onDelete,
   onToggle,
+  onEdit,
 }: TaskItemProps) {
+  console.log("render:", task.id);
   return (
     <li>
       <span
@@ -25,6 +30,9 @@ function TaskItem({
         {task.title}
       </span>
 
+      <button onClick={() => onEdit(task)}>
+        Edit
+      </button>
       <button onClick={() => onDelete(task.id)}>
         Delete
       </button>
@@ -32,4 +40,4 @@ function TaskItem({
   );
 }
 
-export default TaskItem;
+export default memo(TaskItem);

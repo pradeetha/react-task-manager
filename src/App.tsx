@@ -1,20 +1,18 @@
-import { useState } from 'react'
+import { useState, useEffect, useMemo, useCallback } from 'react'
 import type { Task } from "./types/Task";
 import TaskItem from "./components/TaskItem";
 import './App.css'
 import TaskFilter from './components/TaskFilter';
+import { useLocalStorage } from "./hooks/useLocalStorage";
 
-// type Task = {
-//   id: string;
-//   title: string;
-//   completed: boolean;
-// };
+
 
 function App() {
+
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingText, setEditingText] = useState("");
   const [filter, setFilter] = useState<"all" | "active" | "completed">("all");
-  const [tasks, setTasks] = useState<Task[]>([
+  const [tasks, setTasks] = useLocalStorage<Task[]>("tasks", [
     {
       id: "1",
       title: "Learn React",
@@ -26,31 +24,35 @@ function App() {
       completed: false,
     },
   ]);
-  const filteredTasks = tasks.filter((task) => {
-    if (filter === "active") return !task.completed;
-    if (filter === "completed") return task.completed;
-    return true;
-  });
 
-  function handleDelete(id: string) {
-    setTasks(tasks.filter((task) => task.id !== id));
-  }
-  function handleToggle(id: string) {
-    setTasks(
-      tasks.map((task) =>
+  const filteredTasks = useMemo(() => {
+    return tasks.filter((task) => {
+      if (filter === "active") return !task.completed;
+      if (filter === "completed") return task.completed;
+      return true;
+    });
+  }, [tasks, filter]);
+
+  const handleDelete = useCallback((id: string) => {
+    setTasks((prev) => prev.filter((task) => task.id !== id));
+  }, []);
+
+  const handleToggle = useCallback((id: string) => {
+    setTasks((prev) =>
+      prev.map((task) =>
         task.id === id
           ? { ...task, completed: !task.completed }
           : task
       )
     );
-  }
-  function handleEdit(task: Task) {
+  }, []);
+  const handleEdit = useCallback((task: Task) => {
     setEditingId(task.id);
     setEditingText(task.title);
-  }
-  function handleSave(id: string) {
-    setTasks(
-      tasks.map((task) =>
+  }, []);
+  const handleSave = useCallback((id: string) => {
+    setTasks((prev) =>
+      prev.map((task) =>
         task.id === id
           ? { ...task, title: editingText }
           : task
@@ -59,7 +61,7 @@ function App() {
 
     setEditingId(null);
     setEditingText("");
-  }
+  }, [editingText]);
 
 
   return (
@@ -69,16 +71,27 @@ function App() {
         currentFilter={filter}
         onFilterChange={setFilter}
       />
-      <ul>
-        {filteredTasks.map((task) => (
-          <TaskItem
-            key={task.id}
-            task={task}
-            onDelete={handleDelete}
-            onToggle={handleToggle}
-          />
-        ))}
-      </ul>
+<ul>
+  {filteredTasks.map(task =>
+    editingId === task.id ? (
+      <li key={task.id}>
+        <input
+          value={editingText}
+          onChange={(e) => setEditingText(e.target.value)}
+        />
+        <button onClick={() => handleSave(task.id)}>Save</button>
+      </li>
+    ) : (
+      <TaskItem
+        key={task.id}
+        task={task}
+        onDelete={handleDelete}
+        onToggle={handleToggle}
+        onEdit={handleEdit}
+      />
+    )
+  )}
+</ul>
     </div>
   )
 }
