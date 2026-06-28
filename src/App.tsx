@@ -1,26 +1,30 @@
 import { useState, useMemo } from "react";
-import { useTasks } from "./hooks/useTasks";
+import {
+  useTasksState,
+  useTasksActions,
+} from "./context/TasksContext";
+
 import TaskItem from "./components/TaskItem";
 import TaskFilter from "./components/TaskFilter";
+import type { Task } from "./types/Task";
 
 function App() {
   const [filter, setFilter] = useState<
     "all" | "active" | "completed"
   >("all");
 
+  const { tasks, editingId, editingText } = useTasksState();
+
   const {
-    tasks,
-    editingId,
-    editingText,
     deleteTask,
     toggleTask,
     startEdit,
     setEditText,
     saveEdit,
-  } = useTasks();
+  } = useTasksActions();
 
   const filteredTasks = useMemo(() => {
-    return tasks.filter((task) => {
+    return tasks.filter((task: Task) => {
       if (filter === "active") return !task.completed;
       if (filter === "completed") return task.completed;
       return true;
@@ -37,7 +41,7 @@ function App() {
       />
 
       <ul>
-        {filteredTasks.map((task) =>
+        {filteredTasks.map((task: Task) =>
           editingId === task.id ? (
             <li key={task.id}>
               <input
