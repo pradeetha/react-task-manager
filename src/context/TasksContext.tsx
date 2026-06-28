@@ -1,90 +1,22 @@
-import { createContext, useContext , useMemo} from "react";
+import { createContext, useContext } from "react";
 import type { ReactNode } from "react";
-
-import type { Task } from "../types/Task";
 import { useTasks } from "../hooks/useTasks";
 
-/* ---------------- TYPES ---------------- */
-
-type TasksState = {
-  tasks: Task[];
-  editingId: string | null;
-  editingText: string;
-};
-
-type TasksActions = {
-  deleteTask: (id: string) => void;
-  toggleTask: (id: string) => void;
-  startEdit: (task: Task) => void;
-  setEditText: (text: string) => void;
-  saveEdit: () => void;
-};
-
-/* ---------------- CONTEXTS ---------------- */
-
-const TasksStateContext = createContext<TasksState | null>(null);
-
-const TasksActionsContext = createContext<TasksActions | null>(null);
-
-/* ---------------- PROVIDER ---------------- */
+/* ONE CONTEXT ONLY (cleaner) */
+const TasksContext = createContext<ReturnType<typeof useTasks> | null>(null);
 
 export function TasksProvider({ children }: { children: ReactNode }) {
-  const {
-    tasks,
-    editingId,
-    editingText,
-    deleteTask,
-    toggleTask,
-    startEdit,
-    setEditText,
-    saveEdit,
-  } = useTasks();
-
-  const stateValue = useMemo(
-  () => ({
-    tasks,
-    editingId,
-    editingText,
-  }),
-  [tasks, editingId, editingText]
-);
-
-const actionsValue = useMemo(
-  () => ({
-    deleteTask,
-    toggleTask,
-    startEdit,
-    setEditText,
-    saveEdit,
-  }),
-  [
-    deleteTask,
-    toggleTask,
-    startEdit,
-    setEditText,
-    saveEdit,
-  ]
-);
+  const tasksLogic = useTasks();
 
   return (
-  <TasksStateContext.Provider value={stateValue}>
-    <TasksActionsContext.Provider value={actionsValue}>
+    <TasksContext.Provider value={tasksLogic}>
       {children}
-    </TasksActionsContext.Provider>
-  </TasksStateContext.Provider>
-);
+    </TasksContext.Provider>
+  );
 }
 
-/* ---------------- HOOKS ---------------- */
-
-export function useTasksState() {
-  const ctx = useContext(TasksStateContext);
-  if (!ctx) throw new Error("useTasksState must be used inside TasksProvider");
-  return ctx;
-}
-
-export function useTasksActions() {
-  const ctx = useContext(TasksActionsContext);
-  if (!ctx) throw new Error("useTasksActions must be used inside TasksProvider");
+export function useTasksContext() {
+  const ctx = useContext(TasksContext);
+  if (!ctx) throw new Error("useTasksContext must be used inside TasksProvider");
   return ctx;
 }

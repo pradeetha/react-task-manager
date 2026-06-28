@@ -1,8 +1,5 @@
 import { useState, useMemo } from "react";
-import {
-  useTasksState,
-  useTasksActions,
-} from "./context/TasksContext";
+import { useTasksContext } from "./context/TasksContext";
 
 import TaskItem from "./components/TaskItem";
 import TaskFilter from "./components/TaskFilter";
@@ -13,15 +10,16 @@ function App() {
     "all" | "active" | "completed"
   >("all");
 
-  const { tasks, editingId, editingText } = useTasksState();
-
   const {
+    tasks,
+    editingId,
+    editingText,
     deleteTask,
     toggleTask,
     startEdit,
     setEditText,
     saveEdit,
-  } = useTasksActions();
+  } = useTasksContext();
 
   const filteredTasks = useMemo(() => {
     return tasks.filter((task: Task) => {
