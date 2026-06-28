@@ -10,6 +10,8 @@ function App() {
     "all" | "active" | "completed"
   >("all");
 
+  const [newTask, setNewTask] = useState("");
+
   const {
     tasks,
     editingId,
@@ -19,6 +21,9 @@ function App() {
     startEdit,
     setEditText,
     saveEdit,
+    addTask,
+    loading,
+    error,
   } = useTasksContext();
 
   const filteredTasks = useMemo(() => {
@@ -29,7 +34,25 @@ function App() {
     });
   }, [tasks, filter]);
 
+  const handleAddTask = async () => {
+    if (!newTask.trim()) return;
+
+    await addTask(newTask);
+    setNewTask("");
+  };
+
+  const handleDelete = (id: string) => {
+  const confirmed = window.confirm(
+    "Are you sure you want to delete this task?"
+  );
+
+  if (!confirmed) return;
+
+  deleteTask(id);
+};
+
   return (
+    
     <div>
       <h1>Task Manager</h1>
 
@@ -38,15 +61,36 @@ function App() {
         onFilterChange={setFilter}
       />
 
+      {/* ADD TASK UI */}
+      <div style={{ margin: "1rem 0" }}>
+        <input
+          value={newTask}
+          onChange={(e) => setNewTask(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") handleAddTask();
+          }}
+          placeholder="Enter new task"
+        />
+
+        <button
+          onClick={handleAddTask}
+          disabled={loading || !newTask.trim()}
+        >
+          {loading ? "Adding..." : "Add Task"}
+        </button>
+      </div>
+
+      {/* Async UI */}
+      {loading && <p>Processing...</p>}
+      {error && <p style={{ color: "red" }}>{error}</p>}
+
       <ul>
         {filteredTasks.map((task: Task) =>
           editingId === task.id ? (
             <li key={task.id}>
               <input
                 value={editingText}
-                onChange={(e) =>
-                  setEditText(e.target.value)
-                }
+                onChange={(e) => setEditText(e.target.value)}
               />
               <button onClick={saveEdit}>Save</button>
             </li>
@@ -54,7 +98,7 @@ function App() {
             <TaskItem
               key={task.id}
               task={task}
-              onDelete={deleteTask}
+              onDelete={handleDelete}
               onToggle={toggleTask}
               onEdit={startEdit}
             />
