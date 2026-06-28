@@ -16,6 +16,10 @@ export function useTasks() {
     tasks: storedTasks,
     editingId: null,
     editingText: "",
+
+      // 🔥 NEW
+  loading: false,
+  error: null,
   });
 
   useEffect(() => {
@@ -54,11 +58,40 @@ export function useTasks() {
     dispatch({ type: "CANCEL_EDIT" });
   };
 
+const addTask = async (title: string) => {
+  const tempTask: Task = {
+    id: crypto.randomUUID(),
+    title,
+    completed: false,
+  };
+
+  // 🔥 INSTANT UI UPDATE (optimistic)
+  dispatch({
+    type: "ADD_TASK_OPTIMISTIC",
+    payload: tempTask,
+  });
+
+  try {
+    // simulate API delay
+    await new Promise((res) => setTimeout(res, 700));
+
+    // (later we could replace temp ID with real server ID)
+  } catch {
+    dispatch({
+      type: "ADD_TASK_ERROR",
+      payload: "Failed to add task",
+    });
+  }
+};
+
   return {
     // state
     tasks: state.tasks,
     editingId: state.editingId,
     editingText: state.editingText,
+
+    loading: state.loading,
+    error: state.error,
 
     // actions (NO dispatch exposed)
     deleteTask,
@@ -67,5 +100,6 @@ export function useTasks() {
     setEditText,
     saveEdit,
     cancelEdit,
+    addTask,
   };
 }
