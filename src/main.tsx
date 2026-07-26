@@ -3,11 +3,14 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App";
 import { TasksProvider } from "./context/TasksContext";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <TasksProvider>
-      <App />
+      <ErrorBoundary>
+  <App />
+</ErrorBoundary>
     </TasksProvider>
   </StrictMode>
 );
