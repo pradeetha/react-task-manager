@@ -7,10 +7,11 @@ import ErrorBoundary from "./components/ErrorBoundary";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <TasksProvider>
-      <ErrorBoundary>
-  <App />
-</ErrorBoundary>
-    </TasksProvider>
+    <ErrorBoundary>
+
+      <TasksProvider>
+        <App />
+      </TasksProvider>
+    </ErrorBoundary>
   </StrictMode>
 );
