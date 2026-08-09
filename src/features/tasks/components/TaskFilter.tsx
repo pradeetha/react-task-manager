@@ -1,3 +1,5 @@
+import Button from "../../../shared/components/Button";
+
 type Props = {
   currentFilter: "all" | "active" | "completed";
   onFilterChange: (filter: "all" | "active" | "completed") => void;
@@ -6,32 +8,32 @@ type Props = {
 function TaskFilter({ currentFilter, onFilterChange }: Props) {
   return (
     <div>
-      <button
+      <Button 
         onClick={() => onFilterChange("all")}
         style={{
           fontWeight: currentFilter === "all" ? "bold" : "normal",
         }}
       >
         All
-      </button>
+      </Button>
 
-      <button
+      <Button
         onClick={() => onFilterChange("active")}
         style={{
           fontWeight: currentFilter === "active" ? "bold" : "normal",
         }}
       >
         Active
-      </button>
+      </Button>
 
-      <button
+      <Button
         onClick={() => onFilterChange("completed")}
         style={{
           fontWeight: currentFilter === "completed" ? "bold" : "normal",
         }}
       >
         Completed
-      </button>
+      </Button>
     </div>
   );
 }

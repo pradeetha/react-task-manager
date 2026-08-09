@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import Button from "../../../shared/components/Button";
 type TaskFormProps = {
   onAddTask: (title: string) => Promise<void>;
   loading: boolean;
@@ -34,12 +34,12 @@ function TaskForm({
         placeholder="Enter new task"
       />
 
-      <button
+      <Button
         onClick={handleAddTask}
         disabled={loading || !newTask.trim()}
       >
         {loading ? "Adding..." : "Add Task"}
-      </button>
+      </Button>
     </div>
   );
 }

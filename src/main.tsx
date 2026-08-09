@@ -1,17 +1,13 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import App from "./App";
-import { TasksProvider } from "./context/TasksContext";
-import ErrorBoundary from "./components/ErrorBoundary";
+import App from "./app/App";
+import AppProviders  from "./app/providers/AppProviders";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ErrorBoundary>
-
-      <TasksProvider>
+      <AppProviders>
         <App />
-      </TasksProvider>
-    </ErrorBoundary>
+      </AppProviders>
   </StrictMode>
 );
