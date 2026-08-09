@@ -1,5 +1,6 @@
-import type { Task } from "../../types/Task";
-import TaskItem from "../TaskItem";
+import type { Task } from "../types/Task";
+import TaskItem from "./TaskItem";
+import Button from "../../../shared/components/Button";
 
 type TaskListProps = {
   tasks: Task[];
@@ -37,9 +38,9 @@ function TaskList({
               }
             />
 
-            <button onClick={onSaveEdit}>
+            <Button onClick={onSaveEdit}>
               Save
-            </button>
+            </Button>
           </li>
         ) : (
           <TaskItem

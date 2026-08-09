@@ -1,6 +1,6 @@
 import type { Task } from "../types/Task";
 import { memo } from "react";
-
+import Button from "../../../shared/components/Button";
 type TaskItemProps = {
   task: Task;
   onDelete: (id: string) => void;
@@ -30,12 +30,12 @@ function TaskItem({
         {task.title}
       </span>
 
-      <button onClick={() => onEdit(task)}>
+      <Button onClick={() => onEdit(task)}>
         Edit
-      </button>
-      <button onClick={() => onDelete(task.id)}>
+      </Button>
+      <Button onClick={() => onDelete(task.id)}>
         Delete
-      </button>
+      </Button>
     </li>
   );
 }

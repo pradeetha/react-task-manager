@@ -1,6 +1,6 @@
 import { useReducer, useEffect } from "react";
 import type { Task } from "../types/Task";
-import { useLocalStorage } from "./useLocalStorage";
+import { useLocalStorage } from "../../../shared/hooks/useLocalStorage";
 import { taskReducer } from "../reducers/taskReducer";
 import { taskService } from "../services/taskService";
 

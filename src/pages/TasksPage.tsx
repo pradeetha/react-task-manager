@@ -1,11 +1,11 @@
 import { useState, useMemo } from "react";
-import { useTasksContext } from "../context/TasksContext";
-
-import TaskFilter from "../components/TaskFilter";
-import TaskForm from "../components/tasks/TaskForm";
-import TaskList from "../components/tasks/TaskList";
-
-import type { Task } from "../types/Task";
+import {
+  useTasksContext,
+  TaskFilter,
+  TaskForm,
+  TaskList,
+} from "../features/tasks";
+import type { Task } from "../features/tasks";
 
 
 function TasksPage() {
